@@ -26,13 +26,13 @@ public class Example112406 {
 		System.out.print("국어 점수를 입력하세요: ");
         int a = sc.nextInt();
 		
-        System.out.print("수학 점수를 입력하세요: ");
+        System.out.print("영어 점수를 입력하세요: ");
         int b = sc.nextInt();
         
-        System.out.print("영어 점수를 입력하세요: ");
+        System.out.print("수학 점수를 입력하세요: ");
         int c = sc.nextInt();
         
-        System.out.println("총점은 " + (a+b+c) + "점, 평균은 " + ((a+b+c)/3) + "점 입니다.");
+        System.out.println("총점은 " + (a+b+c) + "점, 평균은 " + ((a+b+c)/3.0) + "점 입니다.");
         
 		sc.close();
 		

@@ -25,7 +25,7 @@ public class Example112410 {
 		System.out.print("신장을 입력하세요: ");
         int n = sc.nextInt();	
         
-        System.out.println(n >= 120 && 170 > n  ? "true" : "false");
+        System.out.println(n >= 120 && 170 > n);
         
 		sc.close();
 		

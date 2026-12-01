@@ -30,7 +30,7 @@ public class Example112404 {
         int b = sc.nextInt();
         
         System.out.println("사각형의 넓이는 " + a*b + " 입니다.");
-        System.out.println("삼각형의 넓이는 " + (a*b)/2 + " 입니다.");
+        System.out.println("삼각형의 넓이는 " + (a*b)/2.0 + " 입니다.");
         
 		sc.close();
 		

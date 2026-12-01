@@ -22,7 +22,7 @@ public class Example112407 {
 		Scanner sc = new Scanner(System.in);
 		
 		System.out.print("최저 기온을 입력하세요: ");
-        double a = sc.nextFloat();
+        double a = sc.nextDouble();
 		
         System.out.print("최고 기온을 입력하세요: ");
         double b = sc.nextFloat();
