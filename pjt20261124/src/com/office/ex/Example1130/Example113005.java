@@ -13,11 +13,11 @@
  */
 
 
-package com.office.ex;
+package com.office.ex.Example1130;
 
 import java.util.Scanner;
 
-public class Example112405 {
+public class Example113005 {
 	
 	public static void main(String[] args) {
 		

@@ -3,12 +3,6 @@ package com.office.ex;
 /* 1. 연산자(Operator)
  *
  * - 값을 계산하거나 비교하는 등 특정 연산을 수행하는 기호
- * - 연산의 대상이 되는 값을 피연산자(Operand)라고 함
- *
- * - + : 연산자
- * - a, b : 피연산자
- * - 연산 결과는 하나의 값이 되어 result에 저장됨
- *
  *
  * 1-1. 연산자의 종류
  *
@@ -132,12 +126,6 @@ package com.office.ex;
  *
  * - 피연산자 중 하나라도 문자열이면 + 는 문자열 연결로 동작
  * - 왼쪽에서 오른쪽 순서로 계산되므로 위치에 따라 결과가 달라짐
- *
- * 예시:
- * "합계: " + 1 + 2    → "합계: 12"
- * 1 + 2 + " 합계"     → "3 합계"
- * "합계: " + (1 + 2)  → "합계: 3"
- *
  * - 숫자 계산 결과를 문자열과 함께 출력할 때는 괄호로 감싸기
  *
  *
@@ -222,12 +210,14 @@ public class Operator {
 		System.out.println("a <= b : " + (a <= b));
 
 		// 7. 논리 연산자
+		boolean t = true;
+		boolean f = false;
 		int height = 150;
 
 		System.out.println("\n===== 7. 논리 연산자 =====");
-		System.out.println("true && false : " + (true && false));
-//		System.out.println("true || false : " + (true || false));
-		System.out.println("!true : " + (!true));
+		System.out.println("t && f : " + (t && f));
+		System.out.println("t || f : " + (t || f));
+		System.out.println("!t : " + (!t));
 		System.out.println("120 이상 170 미만 : " + (height >= 120 && height < 170));
 
 		// 8. 삼항 연산자

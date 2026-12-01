@@ -1,8 +1,6 @@
-package com.office.ex;
+package com.office.ex.Example1130;
 
 public class ExampleList {
-	
-	public static void main(String[] args) {
 		
 		/*
 		 * Q1) 수온 계산기 프로그램 만들기
@@ -60,6 +58,5 @@ public class ExampleList {
 				라고 규정하였습니다. 어린이용 범퍼카를 탑승할 수 있는지 여부를 알려주는 프로그램을 만들어봅시다
 				(탑승 가능은 true, 탑승 불가능은 false를 출력합니다).
 		 */
-	}
 
 }

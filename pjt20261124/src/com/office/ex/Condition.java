@@ -101,10 +101,9 @@ package com.office.ex;
  * - 어떤 case와도 일치하지 않을 때 실행
  * - 생략할 수 있음
  * - 보통 마지막에 작성
- *
+ * 
  *   
- *   
- *  반복문(Loop Statement)
+ * 반복문(Loop Statement)
  *
  * - 조건을 만족하는 동안 같은 코드를 여러 번 실행하는 제어문
  * - 같은 코드를 여러 번 작성하지 않아도 되므로 코드가 짧아지고 수정이 쉬워짐
@@ -166,7 +165,7 @@ package com.office.ex;
  * ※ 이클립스에서 무한 루프가 실행되면 콘솔 창의 빨간 정지 버튼으로 종료
  *
  *
- * 4. do-while 문
+ * 3. do-while 문
  *
  * - 코드를 먼저 한 번 실행한 후 조건식을 검사
  * - 조건식이 처음부터 false여도 최소 한 번은 실행됨
@@ -183,10 +182,5 @@ package com.office.ex;
  */
 
 public class Condition {
-
-	public static void main(String[] args) {
-
-		
-		}
 
 }
