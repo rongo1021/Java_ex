@@ -57,13 +57,10 @@ package com.office.ex;
  *     }
  * }
  *
- * - 중첩이 깊어지면 읽기 어려우므로 && 로 합칠 수 있는지 먼저 고려
- *
  *
  * 2. switch 문
  *
  * - 하나의 값과 일치하는 case를 찾아 그 위치부터 실행
- * - 비교할 값이 정해진 몇 개 중 하나일 때 if보다 읽기 쉬움
  *
  * 형식:
  * switch (값) {
@@ -82,7 +79,6 @@ package com.office.ex;
  *
  * - 정수 : byte, short, int, char
  * - 문자열 : String
- * - 열거형 : enum
  * - long, float, double, boolean은 사용할 수 없음
  * - case 값은 서로 중복될 수 없음
  *
@@ -106,7 +102,6 @@ package com.office.ex;
  * 반복문(Loop Statement)
  *
  * - 조건을 만족하는 동안 같은 코드를 여러 번 실행하는 제어문
- * - 같은 코드를 여러 번 작성하지 않아도 되므로 코드가 짧아지고 수정이 쉬워짐
  *
  *
  * 1. for 문
@@ -158,7 +153,6 @@ package com.office.ex;
  * 2-1. 무한 루프 주의
  *
  * - 조건식이 계속 true이면 반복이 끝나지 않음 (무한 루프)
- * - while 문은 증감식을 직접 작성해야 하므로 빼먹기 쉬움
  * - 반복 안에서 조건식의 결과가 언젠가 false가 되도록 작성해야 함
  *
  *

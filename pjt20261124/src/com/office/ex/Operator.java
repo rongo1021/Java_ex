@@ -118,8 +118,7 @@ package com.office.ex;
  * - 조건식의 결과에 따라 두 값 중 하나를 선택
  * - 피연산자가 3개라서 삼항 연산자라고 부름
  *
- * 형식:
- * 조건식 ? 참일 때 값 : 거짓일 때 값
+ * 형식: 조건식 ? 참일 때 값 : 거짓일 때 값
  *
  *
  * 9. 문자열 연결 연산자(+)
@@ -151,94 +150,5 @@ package com.office.ex;
  */
 
 public class Operator {
-
-	public static void main(String[] args) {
-
-		// 2. 산술 연산자
-		int a = 7;
-		int b = 2;
-
-		System.out.println("===== 2. 산술 연산자 =====");
-		System.out.println("a + b = " + (a + b));
-		System.out.println("a - b = " + (a - b));
-		System.out.println("a * b = " + (a * b));
-		System.out.println("a / b = " + (a / b));         // 3 (정수 나눗셈)
-		System.out.println("a / 2.0 = " + (a / 2.0));     // 3.5
-		System.out.println("a % b = " + (a % b));         // 1
-
-		// 2-2. 나머지 연산자로 분, 초 계산
-		int totalSec = 3725;
-		System.out.println(totalSec + "초 = " + (totalSec / 60) + "분 " + (totalSec % 60) + "초");
-
-		// 3. 연산 중 형변환
-		float f1 = 3.14f;
-		int i1 = 3;
-
-		System.out.println("\n===== 3. 형변환 =====");
-		System.out.println("f1 + i1 = " + (f1 + i1));     // float 결과 (6.1400003, 실수 오차)
-		System.out.println("(int)f1 = " + (int)f1);       // 3 (소수점 버림)
-		System.out.println("(double)a / b = " + ((double)a / b));
-
-		// 4. 증감 연산자
-		int x = 5;
-		int y = ++x;   // 전위: 먼저 증가
-		int p = 5;
-		int q = p++;   // 후위: 나중에 증가
-
-		System.out.println("\n===== 4. 증감 연산자 =====");
-		System.out.println("전위: x = " + x + ", y = " + y);   // x = 6, y = 6
-		System.out.println("후위: p = " + p + ", q = " + q);   // p = 6, q = 5
-
-		// 5. 복합 대입 연산자
-		float temp = 20;
-		temp -= 0.7;   // temp = temp - 0.7; 로 쓰면 컴파일 오류
-
-		int num = 10;
-		num += 5;      // 15
-		num *= 2;      // 30
-		num %= 7;      // 2
-
-		System.out.println("\n===== 5. 대입 연산자 =====");
-		System.out.println("temp = " + temp);
-		System.out.println("num = " + num);
-
-		// 6. 비교 연산자
-		System.out.println("\n===== 6. 비교 연산자 =====");
-		System.out.println("a == b : " + (a == b));
-		System.out.println("a != b : " + (a != b));
-		System.out.println("a > b  : " + (a > b));
-		System.out.println("a <= b : " + (a <= b));
-
-		// 7. 논리 연산자
-		boolean t = true;
-		boolean f = false;
-		int height = 150;
-
-		System.out.println("\n===== 7. 논리 연산자 =====");
-		System.out.println("t && f : " + (t && f));
-		System.out.println("t || f : " + (t || f));
-		System.out.println("!t : " + (!t));
-		System.out.println("120 이상 170 미만 : " + (height >= 120 && height < 170));
-
-		// 8. 삼항 연산자
-		int score = 75;
-		String result = (score >= 60) ? "합격" : "불합격";
-
-		System.out.println("\n===== 8. 삼항 연산자 =====");
-		System.out.println(score + "점은 " + result);
-		System.out.println(a + "은(는) " + (a % 2 == 0 ? "짝수" : "홀수"));
-
-		// 9. 문자열 연결 연산자
-		System.out.println("\n===== 9. 문자열 연결 =====");
-		System.out.println("합계: " + 1 + 2);     // 합계: 12
-		System.out.println(1 + 2 + " 합계");      // 3 합계
-		System.out.println("합계: " + (1 + 2));   // 합계: 3
-
-		// 10. 연산자 우선순위
-		System.out.println("\n===== 10. 우선순위 =====");
-		System.out.println("2 + 3 * 4 = " + (2 + 3 * 4));       // 14
-		System.out.println("(2 + 3) * 4 = " + ((2 + 3) * 4));   // 20
-
-	}
 
 }
