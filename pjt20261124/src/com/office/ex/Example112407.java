@@ -25,9 +25,9 @@ public class Example112407 {
         double a = sc.nextDouble();
 		
         System.out.print("최고 기온을 입력하세요: ");
-        double b = sc.nextFloat();
+        double b = sc.nextDouble();
         
-        System.out.println("일교차는 " + (float)(b-a) + "°C 입니다.");
+        System.out.println("일교차는 " + (double)(b-a) + "°C 입니다.");
         
 		sc.close();
 		
