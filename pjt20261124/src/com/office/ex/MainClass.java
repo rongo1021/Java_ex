@@ -200,11 +200,4 @@ package com.office.ex;
 
 public class MainClass {
 
-    // 프로그램 실행이 시작되는 main 메서드
-    public static void main(String[] args) {
-
-        System.out.println("Hello Java");
-
-    }
-
 }

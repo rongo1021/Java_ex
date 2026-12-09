@@ -77,8 +77,8 @@ package com.office.ex;
  *
  * 2-1. switch에 사용할 수 있는 값
  *
- * - 정수 : byte, short, int, char
- * - 문자열 : String
+ * - 정수 : byte, short, int
+ * - 문자, 문자열 : char, String
  * - long, float, double, boolean은 사용할 수 없음
  * - case 값은 서로 중복될 수 없음
  *
@@ -125,7 +125,6 @@ package com.office.ex;
  *          → ② 조건식 → ③ 반복할 코드 → ④ 증감식
  *          → ... → ② 조건식이 false이면 종료
  *
- * - 초기식에서 선언한 변수(i)는 for 문 안에서만 사용할 수 있음
  *
  *
  * 1-2. 중첩 for 문
@@ -175,6 +174,6 @@ package com.office.ex;
  *
  */
 
-public class Condition {
+public class ControlStatement {
 
 }

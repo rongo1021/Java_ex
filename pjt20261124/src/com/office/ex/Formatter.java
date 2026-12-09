@@ -82,6 +82,6 @@ package com.office.ex;
  */
 
 
-public class Fomatter {
+public class Formatter {
 
 }

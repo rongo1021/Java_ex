@@ -28,10 +28,12 @@ public class Example120107 {
 		
 		Scanner sc = new Scanner(System.in);
 		System.out.print("신장을 입력하세요(cm): ");
-		int x = sc.nextInt();
+		float x = sc.nextInt();
 		System.out.print("체중을 입력하세요(kg): ");
 		int y = sc.nextInt();
 		
+		x /= 100;
+				
 		float bmi = y / (x*x);
 		
 		if (bmi >= 34.9) {

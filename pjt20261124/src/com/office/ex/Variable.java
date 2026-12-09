@@ -1,7 +1,5 @@
 package com.office.ex;
 		
-public class Variable {
-
 		 /*
 	     * ==========================================
 	     * 1. 변수 (Variable)
@@ -102,32 +100,8 @@ public class Variable {
 	     */
 
 	    // 인스턴스 변수
-	    String name = "Java";
-	    int age = 20;
 
-	    // 정적 변수
-	    static int count = 0;
-
-	    // 상수
-	    final double PI = 3.14159;
-
-	    public void method() {
-
-	        // 지역 변수
-	        int number = 10;
-	        System.out.println("number =" + number);
-	        
-	        // 변수 값 변경
-	        number = 20;
-	        System.out.println("number =" + number);
-
-	        // 선언과 동시에 초기화
-	        String language = "Java";
-	        System.out.println("language =" + language);
-	        
-	    }
-	    
 		
-	
-	
+public class Variable {
+
 }
