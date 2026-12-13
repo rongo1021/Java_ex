@@ -36,6 +36,37 @@ public class MemoDao {
 		
 		return 0;
 	}
-		
-	
+
+	public List<String> getMemolist(String memId) {
+		List<String> result = new ArrayList<String>();
+		List<MemoDto> memberMemos = memos.get(memId);
+
+		for (MemoDto memo : memberMemos) {
+			result.add(memo.getMemoName());
+		}
+
+		return result;
+	}
+
+	public MemoDto getMemo(String memId, int index) {
+		return memos.get(memId).get(index);
+	}
+
+	public int editMemo(String memId, int index, String memoName, String memoBody) {
+		MemoDto target = memos.get(memId).get(index);
+		target.setMemoName(memoName);
+		target.setMemoBody(memoBody);
+		return 1;
+	}
+
+	public int delMemo(String memId, int index) {
+		memos.get(memId).remove(index);
+		return 1;
+	}
+
+	public int delMember(String memId) {
+		memos.remove(memId);
+		return 1;
+	}
+
 }

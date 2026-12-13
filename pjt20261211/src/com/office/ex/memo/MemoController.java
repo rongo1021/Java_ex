@@ -1,5 +1,6 @@
 package com.office.ex.memo;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class MemoController {
@@ -22,111 +23,60 @@ public class MemoController {
 		
 		String memoName;
 		String memoBody;
+		List<String> memolist;
 		
 		boolean systemFlag = true;
 		
 		while (systemFlag) {
-		if (nowMemberId == null) {
-			
-			System.out.println("1.회원가입    2.로그인    99.종료");
-			int selectedMenuNumber = sc.nextInt();
-			
-			switch (selectedMenuNumber) {
-			case 1:
-				System.out.println("ID 입력");
-				memId = sc.next();
-				System.out.println("PW 입력");
-				memPw = sc.next();
-				System.out.println("MAIL 입력");
-				memMail = sc.next();
-				System.out.println("PHONE 입력");
-				memPhone = sc.next();
-				
-				MemberDto memberDto = new MemberDto(memPw, memMail, memPhone);
-				
-				int resultForSingUP = memberService.signUp(memId, memberDto, memberDao);
-				
-				if (resultForSingUP > 0) {
-					resultForSingUP = memoService.createNewMember(memId, memoDao);
-				}
-				
-				if (resultForSingUP > 0) {
-					System.out.println("회원가입 성공");
-				} else {
-					System.out.println("회원가입 실패");
-				}
-				
-				break;
-				
-			case 2:
-				System.out.println("ID 입력");
-				memId = sc.next();
-				System.out.println("PW 입력");
-				memPw = sc.next();
-				
-				int resultForSingIn = memberService.signIn(memId, memPw, memberDao);
-				
-				if (resultForSingIn > 0) {
-					nowMemberId = memId;
-					System.out.println("로그인 성공");
-				} else {
-					System.out.println("로그인 실패");
-				}
-				
-				break;
-				
-			case 99:
-				systemFlag = false;
-				break;
-				
-			default:
-				break;
-			}
-			
-		} else {
-			
-			System.out.println("1.메모서비스    2.멤버서비스    3. 로그아웃    99.종료");
-			int selectedMenuNumber = sc.nextInt();
-			
-			switch (selectedMenuNumber) {
-			case 1:
-				System.out.println("1.메모작성    2.메모조회    3.메모수정    4.메모삭제    99.종료");
-				selectedMenuNumber = sc.nextInt();
-				
+			if (nowMemberId == null) {
+
+				System.out.println(MemoMessage.MENU_GUEST);
+				int selectedMenuNumber = sc.nextInt();
+
 				switch (selectedMenuNumber) {
 				case 1:
-					System.out.println("제목을 입력해주세요");
-					memoName = sc.next();
-					
-					System.out.println("메모의 내용을 입력해주세요");
-					memoBody = sc.next();
-					
-					MemoDto newMemo = new MemoDto(nowMemberId, memoName, memoBody);
-					int resultNewMemo = memoService.createNewMemo(newMemo, memoDao);
-					
-					if (resultNewMemo > 0) {
-						System.out.println("저장 성공");
-					} else {
-						System.out.println("저장 실패");
+					System.out.println(MemoMessage.INPUT_ID);
+					memId = sc.next();
+					System.out.println(MemoMessage.INPUT_PW);
+					memPw = sc.next();
+					System.out.println(MemoMessage.INPUT_MAIL);
+					memMail = sc.next();
+					System.out.println(MemoMessage.INPUT_PHONE);
+					memPhone = sc.next();
+
+					MemberDto memberDto = new MemberDto(memPw, memMail, memPhone);
+
+					int resultForSingUP = memberService.signUp(memId, memberDto, memberDao);
+
+					if (resultForSingUP > 0) {
+						resultForSingUP = memoService.createNewMember(memId, memoDao);
 					}
-					
+
+					if (resultForSingUP > 0) {
+						System.out.println(MemoMessage.SIGNUP_SUCCESS);
+					} else {
+						System.out.println(MemoMessage.SIGNUP_FAIL);
+					}
+
 					break;
+
 				case 2:
-					int resultGetMemoListNum = memoService.searchMemberById(nowMemberId, memoDao);
-					
-					if (resultGetMemoListNum > 0) {
-						System.out.println(memoService.getMemolist(nowMemberId));
+					System.out.println(MemoMessage.INPUT_ID);
+					memId = sc.next();
+					System.out.println(MemoMessage.INPUT_PW);
+					memPw = sc.next();
+
+					int resultForSingIn = memberService.signIn(memId, memPw, memberDao);
+
+					if (resultForSingIn > 0) {
+						nowMemberId = memId;
+						System.out.println(MemoMessage.SIGNIN_SUCCESS);
 					} else {
-						System.out.println("조회 실패");
+						System.out.println(MemoMessage.SIGNIN_FAIL);
 					}
-					
+
 					break;
-				case 3:
-					
-					break;
-				case 4:
-					
-					break;
+
 				case 99:
 					systemFlag = false;
 					break;
@@ -134,76 +84,124 @@ public class MemoController {
 				default:
 					break;
 				}
-				
-				break;
-				
-			case 2:
-				System.out.println("1.정보수정    2.회원탈퇴    99.종료");
-				selectedMenuNumber = sc.nextInt();
-				
+
+			} else {
+
+				System.out.println(MemoMessage.MENU_MAIN);
+				int selectedMenuNumber = sc.nextInt();
+
 				switch (selectedMenuNumber) {
 				case 1:
-					
-					System.out.println("PW 입력");
-					memPw = sc.next();
-					
-					int resultForEditMemInfo = memberService.searchMemberByPw(nowMemberId, memPw, memberDao);
-					
-					if (resultForEditMemInfo == 0) {
-						System.out.println("비밀번호 오류");
-						break;
-					}
-					
-					System.out.println("1.비밀번호변경    2.메일변경    3.전화번호변경    99.종료");
+					System.out.println(MemoMessage.MENU_MEMO);
 					selectedMenuNumber = sc.nextInt();
-					
+
 					switch (selectedMenuNumber) {
-					
 					case 1:
-						System.out.println("신규 비밀번호 입력");
-						memPw = sc.next();
-						
-						resultForEditMemInfo = memberService.setMemPw(nowMemberId, memPw, memberDao);
-						
-						if (resultForEditMemInfo > 0) {
-							System.out.println("변경 성공");
-							break;
+						System.out.println(MemoMessage.INPUT_MEMO_TITLE);
+						memoName = sc.next();
+
+						System.out.println(MemoMessage.INPUT_MEMO_BODY);
+						memoBody = sc.next();
+
+						MemoDto newMemo = new MemoDto(nowMemberId, memoName, memoBody);
+						int resultNewMemo = memoService.createNewMemo(newMemo, memoDao);
+
+						if (resultNewMemo > 0) {
+							System.out.println(MemoMessage.SAVE_SUCCESS);
 						} else {
-							System.out.println("변경 실패");
+							System.out.println(MemoMessage.SAVE_FAIL);
 						}
-						
+
 						break;
-						
+
 					case 2:
-						System.out.println("신규 메일 입력");
-						memMail = sc.next();
-						
-						resultForEditMemInfo = memberService.setMemMail(nowMemberId, memMail, memberDao);
-						
-						if (resultForEditMemInfo > 0) {
-							System.out.println("변경 성공");
-							break;
+						memolist = memoService.getMemolist(nowMemberId, memoDao);
+
+						if (memolist != null) {
+							if (memolist.isEmpty()) {
+								System.out.println(MemoMessage.EMPTY_MEMO);
+								break;
+							}
+
+							for (int i = 0; i < memolist.size(); i++) {
+								System.out.println((i + 1) + ". " + memolist.get(i));
+							}
+
+							System.out.println(MemoMessage.INPUT_VIEW_MEMO_NUM);
+							int targetNum = sc.nextInt();
+							if (targetNum == 99) {
+								break;
+							}
+
+							MemoDto selectedMemo = memoService.getMemo(nowMemberId, targetNum, memoDao);
+							System.out.println(MemoMessage.LABEL_MEMO_TITLE + selectedMemo.getMemoName());
+							System.out.println(MemoMessage.LABEL_MEMO_BODY + selectedMemo.getMemoBody());
 						} else {
-							System.out.println("변경 실패");
+							System.out.println(MemoMessage.SEARCH_FAIL);
 						}
-						
+
 						break;
-						
+
 					case 3:
-						System.out.println("신규 전화번호 입력");
-						memPhone = sc.next();
-						
-						resultForEditMemInfo = memberService.setMemPhone(nowMemberId, memPhone, memberDao);
-						
-						if (resultForEditMemInfo > 0) {
-							System.out.println("변경 성공");
-							break;
+						memolist = memoService.getMemolist(nowMemberId, memoDao);
+
+						if (memolist != null) {
+							if (memolist.isEmpty()) {
+								System.out.println(MemoMessage.EMPTY_MEMO);
+								break;
+							}
+
+							for (int i = 0; i < memolist.size(); i++) {
+								System.out.println((i + 1) + ". " + memolist.get(i));
+							}
+
+							System.out.println(MemoMessage.INPUT_EDIT_MEMO_NUM);
+							int editNum = sc.nextInt();
+							System.out.println(MemoMessage.INPUT_NEW_MEMO_TITLE);
+							memoName = sc.next();
+							System.out.println(MemoMessage.INPUT_NEW_MEMO_BODY);
+							memoBody = sc.next();
+
+							int editResult = memoService.editMemo(nowMemberId, editNum, memoName, memoBody, memoDao);
+							if (editResult > 0) {
+								System.out.println(MemoMessage.EDIT_SUCCESS);
+							} else {
+								System.out.println(MemoMessage.EDIT_FAIL);
+							}
 						} else {
-							System.out.println("변경 실패");
+							System.out.println(MemoMessage.SEARCH_FAIL);
 						}
-						
+
 						break;
-						
+
+					case 4:
+						memolist = memoService.getMemolist(nowMemberId, memoDao);
+
+						if (memolist != null) {
+							if (memolist.isEmpty()) {
+								System.out.println(MemoMessage.EMPTY_MEMO);
+								break;
+							}
+
+							for (int i = 0; i < memolist.size(); i++) {
+								System.out.println((i + 1) + ". " + memolist.get(i));
+							}
+
+							System.out.println(MemoMessage.INPUT_DEL_MEMO_NUM);
+							int delNum = sc.nextInt();
+
+							int delResult = memoService.delMemo(nowMemberId, delNum, memoDao);
+							if (delResult > 0) {
+								System.out.println(MemoMessage.DEL_SUCCESS);
+							} else {
+								System.out.println(MemoMessage.DEL_FAIL);
+							}
+						} else {
+							System.out.println(MemoMessage.SEARCH_FAIL);
+						}
+
+						break;
+
 					case 99:
 						systemFlag = false;
 						break;
@@ -211,57 +209,126 @@ public class MemoController {
 					default:
 						break;
 					}
-					
+
 					break;
+
 				case 2:
-					
-					System.out.println("PW 입력");
-					memPw = sc.next();
-					
-					int resultForDelMem = memberService.searchMemberByPw(nowMemberId, memPw, memberDao);
-					
-					if (resultForDelMem == 0) {
-						System.out.println("비밀번호 오류");
+					System.out.println(MemoMessage.MENU_MEMBER);
+					selectedMenuNumber = sc.nextInt();
+
+					switch (selectedMenuNumber) {
+					case 1:
+						System.out.println(MemoMessage.INPUT_PW);
+						memPw = sc.next();
+
+						int resultForEditMemInfo = memberService.checkMember(nowMemberId, memPw, memberDao);
+
+						if (resultForEditMemInfo == 0) {
+							System.out.println(MemoMessage.PW_ERROR);
+							break;
+						}
+
+						System.out.println(MemoMessage.MENU_MEMBER_EDIT);
+						selectedMenuNumber = sc.nextInt();
+
+						switch (selectedMenuNumber) {
+						case 1:
+							System.out.println(MemoMessage.INPUT_NEW_PW);
+							memPw = sc.next();
+
+							resultForEditMemInfo = memberService.setMemPw(nowMemberId, memPw, memberDao);
+
+							if (resultForEditMemInfo > 0) {
+								System.out.println(MemoMessage.CHANGE_SUCCESS);
+							} else {
+								System.out.println(MemoMessage.CHANGE_FAIL);
+							}
+
+							break;
+
+						case 2:
+							System.out.println(MemoMessage.INPUT_NEW_MAIL);
+							memMail = sc.next();
+
+							resultForEditMemInfo = memberService.setMemMail(nowMemberId, memMail, memberDao);
+
+							if (resultForEditMemInfo > 0) {
+								System.out.println(MemoMessage.CHANGE_SUCCESS);
+							} else {
+								System.out.println(MemoMessage.CHANGE_FAIL);
+							}
+
+							break;
+
+						case 3:
+							System.out.println(MemoMessage.INPUT_NEW_PHONE);
+							memPhone = sc.next();
+
+							resultForEditMemInfo = memberService.setMemPhone(nowMemberId, memPhone, memberDao);
+
+							if (resultForEditMemInfo > 0) {
+								System.out.println(MemoMessage.CHANGE_SUCCESS);
+							} else {
+								System.out.println(MemoMessage.CHANGE_FAIL);
+							}
+
+							break;
+
+						case 99:
+							systemFlag = false;
+							break;
+
+						default:
+							break;
+						}
+
+						break;
+
+					case 2:
+						System.out.println(MemoMessage.INPUT_PW);
+						memPw = sc.next();
+
+						int resultForDelMem = memberService.delMem(nowMemberId, memPw, memberDao);
+
+						if (resultForDelMem > 0) {
+							resultForDelMem = memoService.delMember(nowMemberId, memoDao);
+						}
+
+						if (resultForDelMem > 0) {
+							nowMemberId = null;
+							System.out.println(MemoMessage.WITHDRAW_SUCCESS);
+						} else {
+							System.out.println(MemoMessage.WITHDRAW_FAIL);
+						}
+
+						break;
+
+					case 99:
+						systemFlag = false;
+						break;
+
+					default:
 						break;
 					}
-					
-					resultForDelMem = memberService.delMem(nowMemberId, memPw, memberDao);
-					
-					if (resultForDelMem > 0) {
-						nowMemberId = null;
-						System.out.println("탈퇴 성공");
-					} else {
-						System.out.println("탈퇴 실패");
-					}
-					
+
 					break;
+
+				case 3:
+					System.out.println(MemoMessage.SIGNOUT);
+					nowMemberId = null;
+					break;
+
 				case 99:
-					
 					systemFlag = false;
 					break;
 
 				default:
 					break;
 				}
-				
-				break;
-				
-			case 3:
-				System.out.println("로그아웃");
-				nowMemberId = null;
-				break;
-				
-			case 99:
-				systemFlag = false;
-				break;
-				
-			default:
-				break;
 			}
-		}			
 		}
 		
-		System.out.println("시스템 종료");
+		System.out.println(MemoMessage.SYSTEM_EXIT);
 		sc.close();
 		
 	}

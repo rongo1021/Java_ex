@@ -15,19 +15,12 @@ public class MemberService {
 	}
 
 	public int signIn(String memId, String memPw, MemberDao memberDao) {
-		int result = searchMemberById(memId, memberDao);
-		
-		if (result == 0) {
-			return result;
-		}
-		
-		result = searchMemberByPw(memId, memPw, memberDao);
-		
+		int result = checkMember(memId, memPw, memberDao);
 		return result;
 	}
 
 	public int delMem(String memId, String memPw, MemberDao memberDao) {
-		int result = searchMemberById(memId, memberDao);
+		int result = checkMember(memId, memPw, memberDao);
 		
 		if (result == 0) {
 			return result;
@@ -35,6 +28,18 @@ public class MemberService {
 		
 		result = memberDao.delMem(memId);
 		
+		return result;
+	}
+
+	public int checkMember(String memId, String memPw, MemberDao memberDao) {
+		int result = searchMemberById(memId, memberDao);
+
+		if (result == 0) {
+			return result;
+		}
+
+		result = searchMemberByPw(memId, memPw, memberDao);
+
 		return result;
 	}
 	
@@ -52,17 +57,35 @@ public class MemberService {
 	}
 
 	public int setMemPw(String memId, String memPw, MemberDao memberDao) {
-		int result = memberDao.setMemPw(memId, memPw);
+		int result = searchMemberById(memId, memberDao);
+
+		if (result == 0) {
+			return result;
+		}
+
+		result = memberDao.setMemPw(memId, memPw);
 		return result;
 	}
 
 	public int setMemMail(String memId, String memMail, MemberDao memberDao) {
-		int result = memberDao.setMemMail(memId, memMail);
+		int result = searchMemberById(memId, memberDao);
+
+		if (result == 0) {
+			return result;
+		}
+
+		result = memberDao.setMemMail(memId, memMail);
 		return result;
 	}
 
 	public int setMemPhone(String memId, String memPhone, MemberDao memberDao) {
-		int result = memberDao.setMemPhone(memId, memPhone);
+		int result = searchMemberById(memId, memberDao);
+
+		if (result == 0) {
+			return result;
+		}
+
+		result = memberDao.setMemPhone(memId, memPhone);
 		return result;
 	}
 	

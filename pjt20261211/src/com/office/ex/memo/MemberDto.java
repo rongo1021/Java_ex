@@ -7,9 +7,9 @@ public class MemberDto {
 	private String memMail;
 
 	public MemberDto(String memPw, String memMail, String memPhone) {
-	    this.memPw = memPw;
-	    this.memMail = memMail;
-	    this.memPhone = memPhone;
+		this.memPw = memPw;
+		this.memMail = memMail;
+		this.memPhone = memPhone;
 	}
 
 	public String getMemPw() {
