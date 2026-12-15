@@ -1,25 +1,9 @@
 package com.office.ex.menu;
 
-import java.util.Scanner;
-
-import com.office.ex.MessageConstants;
-
 public class MenuService {
-
-	public MenuDto getSelectedMenu(int isLoggedIn, MenuDto selectedService, Scanner sc) {
-		if (isLoggedIn == 1) {
-			menuMember(selectedService, sc);
-		} else {
-			menuGeast(selectedService, sc);
-		}
-		
-		return selectedService;
-	}
 	
-	public void menuMember(MenuDto selectedService, Scanner sc) {
-		System.out.println(MessageConstants.MENU_MAIN);
-		int SelectedMenuNum = sc.nextInt();
-		
+	public MenuDto setMenuForMember(MenuDto selectedService, int SelectedMenuNum) {
+
 		switch (SelectedMenuNum) {
 		case 1:
 			selectedService.setSelectedServiceName(1);
@@ -32,7 +16,7 @@ public class MenuService {
 			break;
 			
 		case 3:
-			selectedService.setSelectedServiceName(1);
+			selectedService.setSelectedServiceName(2);
 			selectedService.setSelectedServiceMenu(9);
 			break;
 			
@@ -45,20 +29,20 @@ public class MenuService {
 			
 		}
 		
+		return selectedService;
+		
 	}
 	
-	public void menuGeast(MenuDto selectedService, Scanner sc) {
-		System.out.println(MessageConstants.MENU_GUEST);
-		int SelectedMenuNum = sc.nextInt();
-		
+	public MenuDto setMenuForGuest(MenuDto selectedService, int SelectedMenuNum) {
+
 		switch (SelectedMenuNum) {
 		case 1:
-			selectedService.setSelectedServiceName(1);
+			selectedService.setSelectedServiceName(2);
 			selectedService.setSelectedServiceMenu(1);
 			break;
 			
 		case 2:
-			selectedService.setSelectedServiceName(1);
+			selectedService.setSelectedServiceName(2);
 			selectedService.setSelectedServiceMenu(2);
 			break;
 			
@@ -70,6 +54,8 @@ public class MenuService {
 			break;
 			
 		}
+		
+		return selectedService;
 		
 	}
 

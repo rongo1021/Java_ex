@@ -1,25 +1,61 @@
 package com.office.ex.member;
 
+import com.office.ex.menu.MenuDto;
+
 public class MemberService {
 
-	private String nowMemberId = null;
+	public int signUp(MemberDto memberDto, MemberDao memberDao) {
 
-	private String getNowMemberId() {
-		return nowMemberId;
-	}
-
-	private void setNowMemberId(String nowMemberId) {
-		this.nowMemberId = nowMemberId;
-	}
-
-	public int isLoggedIn() {
+		int result = searchMemberById(memberDto, memberDao);
 		
-		if (getNowMemberId() != null) {
-			return 1;
+		if (result == 0) {
+			result = memberDao.insertNewMember(memberDto);
 		}
 		
-		return 0;
+		return result;
+		
 	}
 	
+	public int signIn(MemberDto memberDto, MemberDao memberDao) {
+		
+		int result = searchMemberById(memberDto, memberDao);
+		
+		if (result == 1) {
+			result = searchMemberByPw(memberDto, memberDao);
+		}
+		
+		return result;
+		
+	}
+
+	private int searchMemberById(MemberDto memberDto, MemberDao memberDao) {
+		
+		int result = memberDao.searchMemberById(memberDto.getMemId());
+		
+		return result;
+		
+	}
 	
+	private int searchMemberByPw(MemberDto memberDto, MemberDao memberDao) {
+		
+		int result = memberDao.searchMemberByPw(memberDto);
+		
+		return result;
+		
+	}
+
+	public void setMenuForSignUp(MenuDto selectedService) {
+		
+		selectedService.setSelectedServiceName(0);
+		selectedService.setSelectedServiceMenu(0);
+		
+	}
+	
+public void setMenuForSignIn(MenuDto selectedService) {
+		
+		selectedService.setSelectedServiceName(0);
+		selectedService.setSelectedServiceMenu(0);
+		
+	}
+
 }

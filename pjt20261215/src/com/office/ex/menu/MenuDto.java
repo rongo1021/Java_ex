@@ -2,8 +2,10 @@ package com.office.ex.menu;
 
 public class MenuDto {
 
+	private int isLoggedIn = 0;
+	// 로그인 정보
 	private int selectedServiceName = 0;    
-	// 0. 메뉴 서비스    1. 회원 서비스    2. 메모 서비스    99. 종료
+	// 0. 메뉴 서비스    1. 메모 서비스    2. 회원 서비스    99. 종료
 	private int selectedServiceMenu = 0;
 	// 서비스별 상세 기능
 	
@@ -21,6 +23,13 @@ public class MenuDto {
 	 * 4. 메모 삭제
 	 */
 	
+	
+	public int getIsLoggedIn() {
+		return isLoggedIn;
+	}
+	public void setIsLoggedIn(int isLoggedIn) {
+		this.isLoggedIn = isLoggedIn;
+	}
 	public int getSelectedServiceName() {
 		return selectedServiceName;
 	}

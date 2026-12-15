@@ -3,6 +3,7 @@ package com.office.ex;
 import java.util.Scanner;
 
 import com.office.ex.member.MemberController;
+import com.office.ex.member.MemberDao;
 import com.office.ex.menu.MenuController;
 import com.office.ex.menu.MenuDto;
 
@@ -16,15 +17,14 @@ public class MainController {
 		
 		boolean systemFlag = true;
 		MenuDto selectedService = new MenuDto();
-		int isLoggedIn;
+		MemberDao memberDao = new MemberDao();
 		
 		while (systemFlag) {
 			
 			switch (selectedService.getSelectedServiceName()) {
 			
 			case 0:
-				isLoggedIn = memberController.isLoggedIn();
-				selectedService = menuController.nowMenu(isLoggedIn, selectedService, sc);
+				selectedService = menuController.excute(selectedService, sc);
 				break;
 				
 			case 1:
@@ -32,7 +32,7 @@ public class MainController {
 				break;
 				
 			case 2:
-				
+				selectedService = memberController.excute(selectedService, memberDao, sc);
 				break;
 				
 			case 99:
