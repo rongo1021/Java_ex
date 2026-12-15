@@ -21,13 +21,48 @@ public class MemberDao {
 		return 0;
 	}
 	
-public int searchMemberByPw(MemberDto memberDto) {
+	public int searchMemberByPw(MemberDto memberDto) {
 		
 		if (members.get(memberDto.getMemId()).getMemPw().equals(memberDto.getMemPw())) {
 			return 1;
 		}
 		
 		return 0;
+	}
+
+	public int editPw(MemberDto memberDto, MemberDao memberDao) {
+		
+		members.get(memberDto.getMemId()).setMemPw(memberDto.getMemPw());
+		
+		if (members.get(memberDto.getMemId()).getMemPw().equals(memberDto.getMemPw())) {
+			return 1;
+		}
+		
+		return 0;
+	}
+
+	public int editMail(MemberDto memberDto, MemberDao memberDao) {
+		
+		members.get(memberDto.getMemId()).setMemMail(memberDto.getMemMail());
+		
+		if (members.get(memberDto.getMemId()).getMemMail().equals(memberDto.getMemMail())) {
+			return 1;
+		}
+		
+		return 0;
+		
+	}
+
+	public int editPhone(MemberDto memberDto, MemberDao memberDao) {
+		
+		members.get(memberDto.getMemId()).setMemPhone(memberDto.getMemPhone());
+		
+		if (members.get(memberDto.getMemId()).getMemPhone().equals(memberDto.getMemPhone())) {
+			return 1;
+		}
+		
+		return 0;
+		
 	}
 	
 }
