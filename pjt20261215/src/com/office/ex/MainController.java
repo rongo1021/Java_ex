@@ -5,7 +5,6 @@ import java.util.Scanner;
 import com.office.ex.member.MemberController;
 import com.office.ex.member.MemberDao;
 import com.office.ex.menu.MenuController;
-import com.office.ex.menu.MenuDto;
 
 public class MainController {
 
@@ -16,15 +15,15 @@ public class MainController {
 		Scanner sc = new Scanner(System.in);
 		
 		boolean systemFlag = true;
-		MenuDto selectedService = new MenuDto();
+		CommonData commonData = new CommonData();
 		MemberDao memberDao = new MemberDao();
 		
 		while (systemFlag) {
 			
-			switch (selectedService.getSelectedServiceName()) {
+			switch (commonData.getSelectedServiceName()) {
 			
 			case 0:
-				selectedService = menuController.excute(selectedService, sc);
+				commonData = menuController.excute(commonData, sc);
 				break;
 				
 			case 1:
@@ -32,7 +31,7 @@ public class MainController {
 				break;
 				
 			case 2:
-				selectedService = memberController.excute(selectedService, memberDao, sc);
+				commonData = memberController.excute(commonData, memberDao, sc);
 				break;
 				
 			case 99:

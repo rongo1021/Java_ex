@@ -1,6 +1,6 @@
 package com.office.ex.member;
 
-import com.office.ex.menu.MenuDto;
+import com.office.ex.CommonData;
 
 public class MemberService {
 
@@ -68,27 +68,29 @@ public class MemberService {
 		
 	}
 
-	public void setMenu(String memId, MenuDto selectedService) {
+	public void setMenu(CommonData commonData) {
+		
+		String memId = commonData.getUserName();
 		
 		if (memId != null) {
-			selectedService.setIsLoggedIn(1);
+			commonData.setUserName(memId);
 		} else {
-			selectedService.setIsLoggedIn(0);
+			commonData.setUserName(null);
 		}
 		
-		selectedService.setSelectedServiceName(0);
-		selectedService.setSelectedServiceMenu(0);
+		commonData.setSelectedServiceName(0);
+		commonData.setSelectedServiceMenu(0);
 		
 	}
 	
-	public void setMemberMenu(int num, MenuDto selectedService) {
+	public void setMemberMenu(int selectedMenuNumber, CommonData commonData) {
 		
-		switch (num) {
+		switch (selectedMenuNumber) {
 		case 1:
-			selectedService.setSelectedServiceMenu(3);
+			commonData.setSelectedServiceMenu(3);
 			break;
 		case 2:
-			selectedService.setSelectedServiceMenu(10);
+			commonData.setSelectedServiceMenu(10);
 			break;
 		case 99:
 			
@@ -100,17 +102,17 @@ public class MemberService {
 		
 	}
 	
-	public void setMemberEditMenu(int num, MenuDto selectedService) {
+	public void setMemberEditMenu(int selectedMenuNumber, CommonData commonData) {
 		
-		switch (num) {
+		switch (selectedMenuNumber) {
 		case 1:
-			selectedService.setSelectedServiceMenu(4);
+			commonData.setSelectedServiceMenu(4);
 			break;
 		case 2:
-			selectedService.setSelectedServiceMenu(5);
+			commonData.setSelectedServiceMenu(5);
 			break;
 		case 3:
-			selectedService.setSelectedServiceMenu(6);
+			commonData.setSelectedServiceMenu(6);
 			break;
 		case 99:
 			

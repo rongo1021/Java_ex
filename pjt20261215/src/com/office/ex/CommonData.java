@@ -1,8 +1,8 @@
-package com.office.ex.menu;
+package com.office.ex;
 
-public class MenuDto {
+public class CommonData {
 
-	private int isLoggedIn = 0;
+	private String UserName = null;
 	// 로그인 정보
 	private int selectedServiceName = 0;    
 	// 0. 메뉴 서비스    1. 메모 서비스    2. 회원 서비스    99. 종료
@@ -29,11 +29,11 @@ public class MenuDto {
 	 */
 	
 	
-	public int getIsLoggedIn() {
-		return isLoggedIn;
+	public String getUserName() {
+		return UserName;
 	}
-	public void setIsLoggedIn(int isLoggedIn) {
-		this.isLoggedIn = isLoggedIn;
+	public void setUserName(String UserName) {
+		this.UserName = UserName;
 	}
 	public int getSelectedServiceName() {
 		return selectedServiceName;

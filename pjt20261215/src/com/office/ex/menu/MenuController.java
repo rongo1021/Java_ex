@@ -2,40 +2,41 @@ package com.office.ex.menu;
 
 import java.util.Scanner;
 
+import com.office.ex.CommonData;
 import com.office.ex.MessageConstants;
 
 public class MenuController {
 	
 	MenuService menuService = new MenuService();
 	
-	public MenuDto excute(MenuDto selectedService ,Scanner sc) {
+	public CommonData excute(CommonData commonData ,Scanner sc) {
 		
-		if (selectedService.getIsLoggedIn() == 1) {
-			selectedService = menuMember(selectedService, sc);
+		if (commonData.getUserName() != null) {
+			commonData = menuMember(commonData, sc);
 		} else {
-			selectedService = menuGeast(selectedService, sc);
+			commonData = menuGeast(commonData, sc);
 		}
 		
-		return selectedService;
+		return commonData;
 	}
 	
-	public MenuDto menuMember(MenuDto selectedService, Scanner sc) {
+	public CommonData menuMember(CommonData commonData, Scanner sc) {
 		System.out.println(MessageConstants.MENU_MAIN);
 		int SelectedMenuNum = sc.nextInt();
 		
-		selectedService = menuService.setMenuForMember(selectedService, SelectedMenuNum);
+		commonData = menuService.setMenuForMember(commonData, SelectedMenuNum);
 		
-		return selectedService;
+		return commonData;
 		
 	}
 	
-	public MenuDto menuGeast(MenuDto selectedService, Scanner sc) {
+	public CommonData menuGeast(CommonData commonData, Scanner sc) {
 		System.out.println(MessageConstants.MENU_GUEST);
 		int SelectedMenuNum = sc.nextInt();
 		
-		selectedService = menuService.setMenuForGuest(selectedService, SelectedMenuNum);
+		commonData = menuService.setMenuForGuest(commonData, SelectedMenuNum);
 		
-		return selectedService;
+		return commonData;
 		
 	}
 

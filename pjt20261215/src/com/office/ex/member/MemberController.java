@@ -2,40 +2,39 @@ package com.office.ex.member;
 
 import java.util.Scanner;
 
+import com.office.ex.CommonData;
 import com.office.ex.MessageConstants;
-import com.office.ex.menu.MenuDto;
 
 public class MemberController {
 
 	MemberService memberservice = new MemberService();
-	private String nowMemberId = null;
 	
-	public MenuDto excute(MenuDto selectedService, MemberDao memberDao ,Scanner sc) {
+	public CommonData excute(CommonData commonData, MemberDao memberDao ,Scanner sc) {
 		
-		switch (selectedService.getSelectedServiceMenu()) {
+		switch (commonData.getSelectedServiceMenu()) {
 		case 0:
 			int resultCallMemberMenu = runMemberMenu(memberDao, sc);
 			
 			if (resultCallMemberMenu > 0) {
-				memberservice.setMemberMenu(resultCallMemberMenu, selectedService);
+				memberservice.setMemberMenu(resultCallMemberMenu, commonData);
 			}
 			
 			break;
 			
 		case 1:
-			int resultSignUp = runSignUpMenu(memberDao, sc);
+			int resultSignUp = runSignUp(memberDao, sc);
 			
 			if (resultSignUp > 0) {
-				memberservice.setMenu(nowMemberId, selectedService);
+				memberservice.setMenu(commonData);
 			}
 			
 			break;
 			
 		case 2:
-			int resultSignIn = runSignInMenu(memberDao, sc);
+			int resultSignIn = runSignIn(commonData, memberDao, sc);
 			
 			if (resultSignIn > 0) {
-				memberservice.setMenu(nowMemberId, selectedService);
+				memberservice.setMenu(commonData);
 			}
 			
 			break;
@@ -44,41 +43,41 @@ public class MemberController {
 			int resultCallMemberEditMenu = runMemberEditMenu(memberDao, sc);
 			
 			if (resultCallMemberEditMenu > 0) {
-				memberservice.setMemberEditMenu(resultCallMemberEditMenu, selectedService);
+				memberservice.setMemberEditMenu(resultCallMemberEditMenu, commonData);
 			}
 			
 			break;
 			
 		case 4:
-			int resultCallEditPw = editPw(memberDao, getNowMemberId(), sc);
+			int resultCallEditPw = editPw(memberDao, commonData.getUserName(), sc);
 			
 			if (resultCallEditPw > 0) {
-				memberservice.setMenu(nowMemberId, selectedService);
+				memberservice.setMenu(commonData);
 			}
 			
 			break;
 			
 		case 5:
-			int resultCallEditMail = editMail(memberDao, getNowMemberId(), sc);
+			int resultCallEditMail = editMail(memberDao, commonData.getUserName(), sc);
 			
 			if (resultCallEditMail > 0) {
-				memberservice.setMenu(nowMemberId, selectedService);
+				memberservice.setMenu(commonData);
 			}
 			
 			break;
 			
 		case 6:
-			int resultCallEditPhone = editPhone(memberDao, getNowMemberId(), sc);
+			int resultCallEditPhone = editPhone(memberDao, commonData.getUserName(), sc);
 			
 			if (resultCallEditPhone > 0) {
-				memberservice.setMenu(nowMemberId, selectedService);
+				memberservice.setMenu(commonData);
 			}
 			
 			break;
 			
 		case 9:
-			nowMemberId = null;
-			memberservice.setMenu(nowMemberId, selectedService);
+			commonData.setUserName(null);
+			memberservice.setMenu(commonData);
 			
 			break;
 			
@@ -90,7 +89,7 @@ public class MemberController {
 			break;
 		}
 		
-		return selectedService;
+		return commonData;
 	}
 	
 	private int runMemberMenu(MemberDao memberDao, Scanner sc) {
@@ -111,7 +110,7 @@ public class MemberController {
 		return result;
 	}
 
-	private int runSignUpMenu(MemberDao memberDao, Scanner sc) {
+	private int runSignUp(MemberDao memberDao, Scanner sc) {
 		
 		System.out.println(MessageConstants.INPUT_ID);
 		String memId = sc.next();
@@ -136,7 +135,7 @@ public class MemberController {
 		
 	}
 	
-	private int runSignInMenu(MemberDao memberDao, Scanner sc) {
+	private int runSignIn(CommonData commonData, MemberDao memberDao, Scanner sc) {
 		
 		System.out.println(MessageConstants.INPUT_ID);
 		String memId = sc.next();
@@ -149,7 +148,7 @@ public class MemberController {
 		
 		if (result == 1) {
 			System.out.println(MessageConstants.SIGNIN_SUCCESS);
-			setNowMemberId(memId);
+			commonData.setUserName(memberDto.getMemId());
 			return result;
 		} else {
 			System.out.println(MessageConstants.SIGNIN_FAIL);
@@ -218,16 +217,6 @@ public class MemberController {
 		}
 		
 		return 1;
-	}
-	
-	
-
-	public String getNowMemberId() {
-		return nowMemberId;
-	}
-
-	public void setNowMemberId(String nowMemberId) {
-		this.nowMemberId = nowMemberId;
 	}
 
 }
