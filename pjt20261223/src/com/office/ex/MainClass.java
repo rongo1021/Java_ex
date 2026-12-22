@@ -4,7 +4,9 @@ public class MainClass {
 
 	public static void main(String[] args) {
 		
-		new MainController().excute();
+		MainController mainController = new MainController();
+		
+		mainController.excute();
 		
 	}
 	
