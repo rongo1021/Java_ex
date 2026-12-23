@@ -3,6 +3,7 @@ package com.office.ex.member;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 public class MemberDao extends DatabaseConnection {
@@ -72,14 +73,22 @@ public class MemberDao extends DatabaseConnection {
 			
 			conn = getConnetction();
 			
+			/*
 			String sql =  "select * from tbl_member " + "where memId = ? and memPw = ?";
+			
 			
 			pstmt = conn.prepareStatement(sql);
 			
 			pstmt.setString(1, memberDto.getMemId());
-			pstmt.setString(2, memberDto.getMemId());
+			pstmt.setString(2, memberDto.getMemPw());
 			
 			rs = pstmt.executeQuery();
+			*/
+			
+			Statement stmt = conn.createStatement();
+			String sql = "select * from tbl_member where memId = '" + memberDto.getMemId() + "' and memPw = '" + memberDto.getMemPw() + "'";
+			
+			rs = stmt.executeQuery(sql);
 			
 			while (rs.next()) {
 				
@@ -87,9 +96,9 @@ public class MemberDao extends DatabaseConnection {
 				
 				int memNo = rs.getInt("memNo");
 				String memId = rs.getString("memId");
-				String memPw = rs.getString("memId");
-				String memMail = rs.getString("memId");
-				String memPhone = rs.getString("memId");
+				String memPw = rs.getString("memPw");
+				String memMail = rs.getString("memMail");
+				String memPhone = rs.getString("memPhone");
 				String memRegDate = rs.getString("memRegDate");
 				
 				dto.setMemNo(memNo);

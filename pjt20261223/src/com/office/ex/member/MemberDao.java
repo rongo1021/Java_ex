@@ -8,18 +8,16 @@ import java.util.ArrayList;
 public class MemberDao extends DatabaseConnection {
 
 	public int insertNewMember(MemberDto memberDto) {
-		
+
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		int result = 0;
 		
 		try {
 			
-			Class.forName(DRIVER);
+			conn = getConnection();
 			
-			conn = getConnetction();
-			
-			String sql = "insert into tbl_member(memId, memPw, memMail, memPhone) " + "value(?, ?, ?, ?)";
+			String sql =  "insert into tbl_member(memId, memPw, memMail, memPhone) " + "value(?, ?, ?, ?)";
 			
 			pstmt = conn.prepareStatement(sql);
 			
@@ -45,7 +43,7 @@ public class MemberDao extends DatabaseConnection {
 			try {
 				
 				if (pstmt != null) pstmt.close();
-				if (conn != null) pstmt.close();
+				if (conn != null) conn.close();
 				
 			} catch (Exception e2) {
 				
@@ -55,12 +53,11 @@ public class MemberDao extends DatabaseConnection {
 			
 		}
 		
-		
 		return result;
 	}
-
+	
 	public MemberDto selectMemberByMemIdAndMemPw(MemberDto memberDto) {
-
+		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -68,16 +65,14 @@ public class MemberDao extends DatabaseConnection {
 		
 		try {
 			
-			Class.forName(DRIVER);
-			
-			conn = getConnetction();
+			conn = getConnection();
 			
 			String sql =  "select * from tbl_member " + "where memId = ? and memPw = ?";
-			
+
 			pstmt = conn.prepareStatement(sql);
 			
 			pstmt.setString(1, memberDto.getMemId());
-			pstmt.setString(2, memberDto.getMemId());
+			pstmt.setString(2, memberDto.getMemPw());
 			
 			rs = pstmt.executeQuery();
 			
@@ -87,9 +82,9 @@ public class MemberDao extends DatabaseConnection {
 				
 				int memNo = rs.getInt("memNo");
 				String memId = rs.getString("memId");
-				String memPw = rs.getString("memId");
-				String memMail = rs.getString("memId");
-				String memPhone = rs.getString("memId");
+				String memPw = rs.getString("memPw");
+				String memMail = rs.getString("memMail");
+				String memPhone = rs.getString("memPhone");
 				String memRegDate = rs.getString("memRegDate");
 				
 				dto.setMemNo(memNo);
@@ -104,21 +99,23 @@ public class MemberDao extends DatabaseConnection {
 			}
 			
 			if (memberDtos.size() > 0) {
-				System.out.println("탐색 완료");
+				System.out.println("SELECT SUCCESE!!");
+				
 			} else {
-				System.out.println("탐색 실패");
+				System.out.println("SELECT FAIL!!");
+				
 			}
 			
 		} catch (Exception e) {
-			
 			e.printStackTrace();
 			
 		} finally {
-			
+
 			try {
 				
+				if (rs != null) rs.close();
 				if (pstmt != null) pstmt.close();
-				if (conn != null) pstmt.close();
+				if (conn != null) conn.close();
 				
 			} catch (Exception e2) {
 				
@@ -131,55 +128,7 @@ public class MemberDao extends DatabaseConnection {
 		return memberDtos.size() > 0 ? memberDtos.get(0) : null;
 		
 	}
-
-	public int deleteMemberByMemIdAndMemPw(MemberDto memberdto) {
-		
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		int result = 0;
-		
-		try {
-			
-			Class.forName(DRIVER);
-			
-			conn = getConnetction();
-			
-			String sql = "delete from tbl_member " + "where memId = ?";
-			
-			pstmt = conn.prepareStatement(sql);
-			
-			pstmt.setString(1, memberdto.getMemId());
-			
-			result = pstmt.executeUpdate();
-			
-			if (result <= 0) {
-				System.out.println("실패");
-			} else {
-				System.out.println("성공");
-			}
-			
-		} catch (Exception e) {
-			
-			e.printStackTrace();
-			
-		} finally {
-			
-			try {
-				
-				if (pstmt != null) pstmt.close();
-				if (conn != null) pstmt.close();
-				
-			} catch (Exception e2) {
-				
-				e2.printStackTrace();
-				
-			}
-			
-		}
-		
-		return result;
-	}
-
+	
 	public int updateByMemId(MemberDto memberDto) {
 		
 		Connection conn = null;
@@ -188,11 +137,9 @@ public class MemberDao extends DatabaseConnection {
 		
 		try {
 			
-			Class.forName(DRIVER);
+			conn = getConnection();
 			
-			conn = getConnetction();
-			
-			String sql = "update tbl_member " + "set memPw = ?, memMail = ?, memPhone = ? " + "where memId = ?";
+			String sql =  "update tbl_member " + "set memPw = ?, memMail = ?, memPhone = ? " + "where memId = ?";
 			
 			pstmt = conn.prepareStatement(sql);
 			
@@ -204,9 +151,9 @@ public class MemberDao extends DatabaseConnection {
 			result = pstmt.executeUpdate();
 			
 			if (result <= 0) {
-				System.out.println("실패");
+				System.out.println("FAIL");
 			} else {
-				System.out.println("성공");
+				System.out.println("SUCCESS");
 			}
 			
 		} catch (Exception e) {
@@ -218,7 +165,53 @@ public class MemberDao extends DatabaseConnection {
 			try {
 				
 				if (pstmt != null) pstmt.close();
-				if (conn != null) pstmt.close();
+				if (conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+				
+			}
+			
+		}
+		
+		return result;
+		
+	}
+
+	public int deleteMemberByMemId(String memId) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int result = 0;
+		
+		try {
+	
+			conn = getConnection();
+			
+			String sql =  "delete from tbl_member " + "where memId = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1, memId);
+			
+			result = pstmt.executeUpdate();
+			
+			if (result <= 0) {
+				System.out.println("FAIL");
+			} else {
+				System.out.println("SUCCESS");
+			}
+			
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+			
+		} finally {
+			
+			try {
+				
+				if (pstmt != null) pstmt.close();
+				if (conn != null) conn.close();
 				
 			} catch (Exception e2) {
 				
@@ -229,6 +222,7 @@ public class MemberDao extends DatabaseConnection {
 		}
 		
 		return result;
+		
 	}
 
 }
